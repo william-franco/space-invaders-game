@@ -1,5 +1,5 @@
 [package]
-name = "space_invaders_game"
+name = "space-invaders-game"
 version = "0.1.0"
 edition = "2024"
 
