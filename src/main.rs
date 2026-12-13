@@ -161,7 +161,7 @@ impl GameState {
         // Level up when all enemies are gone
         if self.enemies.is_empty() {
             self.level += 1;
-            if self.level % 2 == 0 {
+            if self.level.is_multiple_of(2) {
                 self.spawn_rows = (self.spawn_rows + 1).min(6);
             } else {
                 self.spawn_cols = (self.spawn_cols + 1).min(12);
@@ -232,7 +232,7 @@ impl GameState {
 }
 
 // Draw the main play area
-fn draw_game<B: ratatui::backend::Backend>(f: &mut ratatui::Frame<B>, area: Rect, gs: &GameState) {
+fn draw_game(f: &mut ratatui::Frame<'_>, area: Rect, gs: &GameState) {
     let block = Block::default().borders(Borders::ALL).title(Span::styled(
         format!(" Space Invaders - Level {} ", gs.level),
         Style::default()
@@ -313,8 +313,8 @@ fn draw_game<B: ratatui::backend::Backend>(f: &mut ratatui::Frame<B>, area: Rect
 }
 
 // Draw score, info panel, progress bar, etc.
-fn draw_ui<B: ratatui::backend::Backend>(f: &mut ratatui::Frame<B>, gs: &GameState) {
-    let size = f.size();
+fn draw_ui(f: &mut ratatui::Frame<'_>, gs: &GameState) {
+    let size = f.area();
 
     // Split screen into header and main section
     let chunks = Layout::default()
@@ -462,7 +462,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         // Tick game logic at fixed interval
         if last_tick.elapsed() >= tick_rate {
             gs.tick(&cfg);
-            if gs.kills > 0 && gs.kills % cfg.enemy_speedup_every_kills == 0 {
+            if gs.kills > 0 && gs.kills.is_multiple_of(cfg.enemy_speedup_every_kills) {
                 gs.enemy_move_every_ticks = gs.enemy_move_every_ticks.saturating_sub(1).max(1);
             }
             if gs.enemies.is_empty() {
