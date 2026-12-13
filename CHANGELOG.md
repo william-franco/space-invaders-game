@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
+## 2026-12-13
+
+- Commit: Fixed clippy and fmt after dependency update.
+  - Regenerated `Cargo.lock`, dropped the unused `rand` direct dependency, and fixed `is_multiple_of` lints.
+
 ## 2026-10-12
 
 - Commit: Renamed Cargo package to use hyphen convention.
